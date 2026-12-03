@@ -188,28 +188,8 @@ func shellAction(cmd *cobra.Command, args []string) error {
 	}
 	if restart && sshutil.IsControlMasterExisting(inst.Dir) {
 		logrus.Infof("Exiting ssh session for the instance %#q", instName)
-
-		sshConfig := &ssh.SSHConfig{
-			ConfigFile:     inst.SSHConfigFile,
-			Persist:        false,
-			AdditionalArgs: []string{},
-		}
-
-		if err := ssh.ExitMaster(inst.Hostname, inst.SSHLocalPort, sshConfig); err != nil {
-			// `ssh -O exit` fails when the control socket file exists but the
-			// master process is already dead (unclean hostagent exit: kill -9,
-			// OOM, host crash). That stale state is exactly what --reconnect is
-			// meant to recover from, so only surface the error when a master is
-			// still alive; otherwise drop the stale socket and continue so a
-			// fresh master can be established.
-			removed, rmErr := sshutil.RemoveStaleControlMaster(ctx, inst.Dir)
-			if rmErr != nil {
-				return rmErr
-			}
-			if !removed {
-				return err
-			}
-			logrus.WithError(err).Warnf("Removed stale ssh control socket for the instance %#q after the master had already exited", instName)
+		if err := exitSSHMaster(ctx, inst); err != nil {
+			return err
 		}
 	}
 
@@ -364,6 +344,9 @@ func shellAction(cmd *cobra.Command, args []string) error {
 	var envPrefix string
 	preserveEnv, err := cmd.Flags().GetBool("preserve-env")
 	if err != nil {
+		return err
+	}
+	if err := validateWindowsShellFlags(inst, workDir, preserveEnv); err != nil {
 		return err
 	}
 	if preserveEnv {
@@ -565,6 +548,20 @@ func windowsQuoteShell(shell string) string {
 		return shell
 	}
 	return `"` + shell + `"`
+}
+
+// validateWindowsShellFlags verifies that flags unsupported by Windows guests are not provided.
+func validateWindowsShellFlags(inst *limatype.Instance, workDir string, preserveEnv bool) error {
+	if inst == nil || inst.Config == nil || inst.Config.OS == nil || *inst.Config.OS != limatype.WINDOWS {
+		return nil
+	}
+	if workDir != "" {
+		return errors.New("cannot use `--workdir` with a Windows guest")
+	}
+	if preserveEnv {
+		return errors.New("cannot use `--preserve-env` with a Windows guest")
+	}
+	return nil
 }
 
 // selectPrompt is uiutil.Select, replaced in tests.
@@ -1083,4 +1080,35 @@ func hasMetadataDelta(attrs string) bool {
 		}
 	}
 	return false
+}
+
+// exitSSHMaster exits the persistent SSH ControlMaster of the instance, so that
+// the next ssh command starts a new one.
+func exitSSHMaster(ctx context.Context, inst *limatype.Instance) error {
+	if !sshutil.IsControlMasterExisting(inst.Dir) {
+		return nil
+	}
+	sshConfig := &ssh.SSHConfig{
+		ConfigFile:     inst.SSHConfigFile,
+		Persist:        false,
+		AdditionalArgs: []string{},
+	}
+	err := ssh.ExitMaster(inst.Hostname, inst.SSHLocalPort, sshConfig)
+	if err == nil {
+		return nil
+	}
+	// `ssh -O exit` fails when the control socket file exists but the
+	// master process is already dead (unclean hostagent exit: kill -9,
+	// OOM, host crash). Only surface the error when a master is still
+	// alive; otherwise drop the stale socket so a fresh master can be
+	// established.
+	removed, rmErr := sshutil.RemoveStaleControlMaster(ctx, inst.Dir)
+	if rmErr != nil {
+		return rmErr
+	}
+	if !removed {
+		return err
+	}
+	logrus.WithError(err).Warnf("Removed stale ssh control socket for the instance %#q after the master had already exited", inst.Name)
+	return nil
 }

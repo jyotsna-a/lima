@@ -10,7 +10,7 @@ require (
 	github.com/lima-vm/sshocker v0.3.11 // gomodjail:unconfined
 	golang.org/x/crypto v0.59.0 // gomodjail:unconfined
 	golang.org/x/image v0.48.0
-	golang.org/x/net v0.62.0 // gomodjail:unconfined
+	golang.org/x/net v0.63.0 // gomodjail:unconfined
 	golang.org/x/sync v0.25.0
 	golang.org/x/sys v0.50.0 // gomodjail:unconfined
 	golang.org/x/text v0.44.0
@@ -41,19 +41,19 @@ require (
 	github.com/google/yamlfmt v0.21.0 // gomodjail:unconfined
 	github.com/inetaf/tcpproxy v0.0.0-20260515195445-c159a6051109 // gomodjail:unconfined
 	github.com/invopop/jsonschema v0.14.0 // gomodjail:unconfined
-	github.com/klauspost/compress v1.20.4
+	github.com/klauspost/compress v1.20.5
 	github.com/mattn/go-isatty v0.0.24 // gomodjail:unconfined
-	github.com/mattn/go-shellwords v1.0.16 // gomodjail:unconfined
+	github.com/mattn/go-shellwords v1.0.17 // gomodjail:unconfined
 	github.com/mdlayher/netlink v1.11.2 // gomodjail:unconfined
 	github.com/mdlayher/vsock v1.4.0 // gomodjail:unconfined
 	github.com/miekg/dns v1.1.73 // gomodjail:unconfined
 	github.com/mikefarah/yq/v4 v4.54.3 // gomodjail:unconfined
-	github.com/modelcontextprotocol/go-sdk v1.8.0 // gomodjail:unconfined
+	github.com/modelcontextprotocol/go-sdk v1.9.0 // gomodjail:unconfined
 	github.com/nxadm/tail v1.4.11 // gomodjail:unconfined
 	github.com/opencontainers/go-digest v1.0.0
 	github.com/pb33f/ordered-map/v2 v2.3.2
 	github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58 // gomodjail:unconfined
-	github.com/pkg/sftp v1.13.12 // gomodjail:unconfined
+	github.com/pkg/sftp v1.13.13 // gomodjail:unconfined
 	github.com/rivo/tview v0.42.0 // gomodjail:unconfined
 	github.com/rjeczalik/notify v0.9.3 // gomodjail:unconfined
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // gomodjail:unconfined

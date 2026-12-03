@@ -19,12 +19,12 @@ tool (
 
 require (
 	github.com/AkihiroSuda/gomodjail/v2 v2.0.1
-	github.com/AkihiroSuda/gosocialcheck v0.2.1
+	github.com/AkihiroSuda/gosocialcheck v0.2.2
 	github.com/CycloneDX/cyclonedx-gomod v1.12.0
 	github.com/containerd/ltag v0.3.0
 	github.com/golangci/golangci-lint/v2 v2.15.0
 	github.com/jandubois/nobin v0.12.0
-	github.com/yoheimuta/protolint v0.58.0
+	github.com/yoheimuta/protolint v0.59.1
 	google.golang.org/grpc v1.85.0
 	google.golang.org/protobuf v1.36.12
 	mvdan.cc/sh/v3 v3.14.1
@@ -243,7 +243,7 @@ require (
 	github.com/spf13/cast v1.5.0 // indirect
 	github.com/spf13/cobra v1.10.2 // indirect
 	github.com/spf13/jwalterweatherman v1.1.0 // indirect
-	github.com/spf13/pflag v1.0.10 // indirect
+	github.com/spf13/pflag v1.1.0 // indirect
 	github.com/spf13/viper v1.12.0 // indirect
 	github.com/ssgreg/nlreturn/v2 v2.2.1 // indirect
 	github.com/stbenjam/no-sprintf-host-port v0.3.1 // indirect
@@ -279,7 +279,7 @@ require (
 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
 	golang.org/x/exp/typeparams v0.0.0-20260811152304-ee035b5b010f // indirect
 	golang.org/x/mod v0.42.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/term v0.48.0 // indirect
