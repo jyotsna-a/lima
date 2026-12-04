@@ -212,7 +212,7 @@ func TestEditMenuHasActionsOfCurrentView(t *testing.T) {
 }
 
 func TestEditMenuWithoutActions(t *testing.T) {
-	s := newTestState(t, newDisksView(nil))
+	s := newTestState(t, newNetworksView(nil))
 	s.openMenu(1)
 	assert.DeepEqual(t, menuItems(t, s), []string{"(No actions)"})
 	selectMenuItem(t, s, 0)
@@ -353,7 +353,7 @@ func TestFmtFooter(t *testing.T) {
 }
 
 func TestPlaceholderViews(t *testing.T) {
-	for _, v := range []view{newDisksView(nil), newNetworksView(nil)} {
+	for _, v := range []view{newNetworksView(nil)} {
 		assert.NilError(t, v.load(t.Context()))
 		assert.Equal(t, len(v.rows()), 0)
 		assert.Assert(t, strings.Contains(v.emptyText(), "coming soon"), v.emptyText())
