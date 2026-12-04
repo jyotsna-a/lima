@@ -68,6 +68,8 @@ type State struct {
 	loading bool
 	// loadSeq is incremented on each load, so that the result of an older load is ignored.
 	loadSeq int
+	// busy is true while a command runs in the background; the keys are ignored meanwhile.
+	busy bool
 	// cancelLoad cancels the running load, when a newer load supersedes it.
 	cancelLoad context.CancelFunc
 	// runAsync runs work in the background, and then done on the UI thread.
@@ -347,6 +349,9 @@ func (s *State) handleListInput(e *tcell.EventKey) *tcell.EventKey {
 }
 
 func (s *State) handleGlobalKey(e *tcell.EventKey) *tcell.EventKey {
+	if s.busy {
+		return nil
+	}
 	if s.status != nil {
 		s.flex.RemoveItem(s.status)
 		s.status = nil
